@@ -16,7 +16,7 @@ brew "mise"
 # pairing
 brew "tmate"
 cask "tuple"
-tap "git-duet/tap"
+tap "git-duet/tap", trusted: true
 brew "git-duet"
 
 # enterprise business value
