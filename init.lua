@@ -14,6 +14,8 @@ vim.opt.rtp:prepend(lazypath)
 
 local plugins = {
 	{ 'AlexvZyl/nordic.nvim' },
+	{ 'echasnovski/mini.icons',     version = false, opts = {} },
+	{ 'nvim-tree/nvim-web-devicons' },
 	{ 'pablopunk/pi.nvim' },
 	{ 'neovim/nvim-lspconfig' },
 	--- make things a bit Luan's vim-ier
@@ -33,6 +35,7 @@ local plugins = {
 	{
 		"folke/which-key.nvim",
 		event = "VeryLazy",
+		dependencies = { "echasnovski/mini.icons" },
 		init = function()
 			vim.o.timeout = true
 			vim.o.timeoutlen = 300
@@ -148,9 +151,8 @@ vim.o.foldenable = true
 require("mason").setup()
 require("mason-lspconfig").setup()
 
-
 require("mason-lspconfig").setup {
-	ensure_installed = { "lua_ls", "rust_analyzer" },
+	ensure_installed = { "lua_ls", "rust_analyzer", "expert" },
 }
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -160,17 +162,31 @@ capabilities.textDocument.foldingRange = {
 }
 --local language_servers = require("lspconfig").util.available_servers() -- or list servers manually like {'gopls', 'clangd'}
 local language_servers = { 'lua_ls', 'gopls' }
+
 for _, ls in ipairs(language_servers) do
-	require('lspconfig')[ls].setup({
+	vim.lsp.config(ls, {
 		capabilities = capabilities,
 		settings = {
 			Lua = {
 				diagnostics = { globals = { 'vim' } }
 			}
+			-- you can add other fields for setting up lsp server in this table
 		}
-		-- you can add other fields for setting up lsp server in this table
+
 	})
 end
+
+-- Expert: Elixir language server (https://github.com/elixir-lang/expert)
+-- Installed via Mason (see the `expert` entry in ensure_installed above);
+-- Mason puts an `expert` binary on PATH so the cmd below resolves.
+vim.lsp.config('expert', {
+	cmd = { 'expert', '--stdio' },
+	capabilities = capabilities,
+	root_markers = { 'mix.exs', '.git' },
+	filetypes = { 'elixir', 'eelixir', 'heex' },
+})
+vim.lsp.enable('expert')
+
 require('ufo').setup()
 
 -- Format on writes
@@ -185,36 +201,6 @@ vim.keymap.set('n', 'zR', require('ufo').openAllFolds)
 vim.keymap.set('n', 'zM', require('ufo').closeAllFolds)
 
 
---- keybindings
-local wk = require("which-key")
-wk.register({
-	f = {
-		name = "file",                          -- optional group name
-		f = { "<cmd>Telescope find_files<cr>", "Find File" }, -- create a binding with label
-		g = { "<cmd>Telescope live_grep<cr>", "Full Text Search" },
-		b = { "<cmd>Telescope buffers<cr>", "Buffers" },
-	},
-	d = {
-		name = "diagnostic",
-		o = { "<cmd>lua vim.diagnostic.open_float()<cr>", "Open Diagnostic" },
-		n = { "<cmd>lua vim.diagnostic.goto_next()<cr>", "Next Diagnostic" },
-		p = { "<cmd>lua vim.diagnostic.goto_prev()<cr>", "Previous Diagnostic" },
-		d = { "<cmd>Telescope diagnostics<cr>", "List Diagnostics" }
-	}
-}, { prefix = "<leader>" })
-
-vim.api.nvim_create_autocmd({ "LspAttach" }, {
-	callback = function()
-		wk.register({
-			g = {
-				name = "Goto",
-				d = { vim.lsp.buf.definition, "Go to definition" },
-				r = { require("telescope.builtin").lsp_references,
-					"Open a telescope window with references" },
-			},
-		}, { buffer = 0 })
-	end
-})
 -- autosave
 vim.opt.autowriteall = true
 
