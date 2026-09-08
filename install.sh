@@ -31,6 +31,6 @@ nvim -es ./update-plugins.txt
 mix archive.install hex phx_new --force
 
 /Library/Developer/CommandLineTools/usr/bin/python3 -m pip install --upgrade pip
-python3 -m pip install --user --upgrade gigalixir
+pip install --user --upgrade gigalixir
 
 mise use -g rust

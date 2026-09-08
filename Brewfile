@@ -61,6 +61,7 @@ cask "livebook"
 
 # StoryTime development
 cask "chromedriver"
+cask "postgres-app" # bundles PG 14-18; keeps client + server matched to prod
 
 # AWS infrastructure management
 brew "awscli"
