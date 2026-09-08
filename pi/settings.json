@@ -1,0 +1,6 @@
+{
+  "defaultProvider": "ollama",
+  "defaultModel": "qwen3-coder",
+  "lastChangelogVersion": "0.80.6",
+  "theme": "dark"
+}
