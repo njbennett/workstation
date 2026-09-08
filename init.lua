@@ -14,6 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 
 local plugins = {
 	{ 'AlexvZyl/nordic.nvim' },
+	{ 'pablopunk/pi.nvim' },
 	{ 'neovim/nvim-lspconfig' },
 	--- make things a bit Luan's vim-ier
 	{ 'ctrlpvim/ctrlp.vim' },
@@ -131,6 +132,13 @@ local plugins = {
 	} }
 
 require("lazy").setup(plugins)
+
+-- Add pi.nvim plugin
+-- This assumes the pi agent is running via Ollama with qwen3-coder model
+require('pi').setup({
+	provider = 'ollama',
+	model = 'qwen3-coder'
+})
 
 vim.o.foldcolumn = '1' -- '0' is not bad
 vim.o.foldlevel = 99   -- Using ufo provider need a large value, feel free to decrease the value
