@@ -24,7 +24,6 @@ cask "spotify"
 cask "slack"
 
 # make the computer computer more good
-cask "rectangle"
 cask "flycut"
 cask "1password"
 cask "1password-cli"
@@ -41,14 +40,11 @@ brew "tree"
 brew "watch"
 brew "z"
 
-cask 'claude-code'
-
 # sometimes you just want to run a load test you know?
 brew "hey"
 
 # some apps I like to have around
 cask "freedom"
-cask "telegram"
 cask "anki"
 cask "superhuman"
 cask "obsidian"
