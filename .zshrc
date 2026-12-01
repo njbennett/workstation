@@ -2,6 +2,7 @@
 #export PATH="${HOME}/bin:/usr/local/bin:${PATH}"
 
 export PATH="/opt/homebrew/bin:${PATH}"
+export PATH="/usr/local/bin:${PATH}"
 export PATH="/Users/nat/Library/Python/3.9/bin:${PATH}"
 
 # Postgres App binaries
