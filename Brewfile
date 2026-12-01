@@ -43,10 +43,6 @@ brew "z"
 # sometimes you just want to run a load test you know?
 brew "hey"
 
-# local AI: run models locally with ollama, code with the pi agent
-brew "ollama"
-brew "pi-coding-agent"
-
 # some apps I like to have around
 cask "freedom"
 cask "anki"
