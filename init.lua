@@ -141,8 +141,6 @@ vim.o.foldlevelstart = 99
 vim.o.foldenable = true
 
 require("mason").setup()
-require("mason-lspconfig").setup()
-
 require("mason-lspconfig").setup {
 	ensure_installed = { "lua_ls", "rust_analyzer", "expert" },
 }
@@ -152,33 +150,45 @@ capabilities.textDocument.foldingRange = {
 	dynamicRegistration = false,
 	lineFoldingOnly = true
 }
---local language_servers = require("lspconfig").util.available_servers() -- or list servers manually like {'gopls', 'clangd'}
-local language_servers = { 'lua_ls', 'gopls' }
 
-for _, ls in ipairs(language_servers) do
-	vim.lsp.config(ls, {
-		capabilities = capabilities,
-		settings = {
-			Lua = {
-				diagnostics = { globals = { 'vim' } }
-			}
-			-- you can add other fields for setting up lsp server in this table
-		}
+vim.lsp.config("*", {
+	capabilities = capabilities
+})
 
-	})
-end
+vim.lsp.config("lua_ls", {
+	settings = {
+		Lua = {
+			diagnostics = { globals = { "vim" } },
+		},
+	},
+})
 
 -- Expert: Elixir language server (https://github.com/elixir-lang/expert)
 -- Installed via Mason (see the `expert` entry in ensure_installed above);
 -- Mason puts an `expert` binary on PATH so the cmd below resolves.
 vim.lsp.config('expert', {
 	cmd = { 'expert', '--stdio' },
-	capabilities = capabilities,
 	root_markers = { 'mix.exs', '.git' },
 	filetypes = { 'elixir', 'eelixir', 'heex' },
 })
-vim.lsp.enable('expert')
 
+--- Lsp configuration
+vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
+	callback = function(ev)
+		local wk = require("which-key")
+		wk.add({
+			{
+				"gd",
+				vim.lsp.buf.definition,
+				desc = "Go to Definition",
+				buffer = ev.buf,
+			},
+		})
+	end,
+})
+
+--- cold folding
 require('ufo').setup()
 
 -- Format on writes
